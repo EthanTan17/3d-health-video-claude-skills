@@ -41,13 +41,13 @@ def lamp(name, at, target, color, watts, size=2.0): return area('LGT_' + name, a
 
 # ================================================================ CASH: hospital cashier at night
 story_floor('cash_floor', XC - 6, XC + 6, (0.05, 0.06, 0.09))
-backdrop('cash_wall', XC - 6, XC + 6, 4.0, (0.10, 0.13, 0.21))
-win = box('CASH_window', XC + 1.25, XC + 2.35, 1.55, 1.58, 0.95, 1.75, flat_mat('cash_glass', (0.95, 0.80, 0.50), emit=1.2))
+backdrop('cash_wall', XC - 6, XC + 6, 4.0, (0.06, 0.08, 0.13))
+win = box('CASH_window', XC + 1.45, XC + 2.35, 1.55, 1.58, 1.15, 1.75, flat_mat('cash_glass', (0.95, 0.78, 0.48), emit=0.55))
 box('CASH_counter', XC + 1.15, XC + 2.45, 1.0, 1.55, 0.0, 0.95, flat_mat('counter', (0.16, 0.19, 0.28)))
-sg = text('CASH_sign', 'KASIR', (XC + 1.8, 1.5, 1.95), 0.13, flat_mat('sign_txt', (0.85, 0.88, 0.95), emit=0.8))
+sg = text('CASH_sign', 'KASIR', (XC + 1.9, 1.5, 1.98), 0.16, flat_mat('sign_txt', (0.85, 0.88, 0.95), emit=0.8))
 box('CASH_bench', XC - 1.6, XC - 0.4, 0.2, 0.6, 0.40, 0.47, M_wood); box('CASH_bench_leg', XC - 1.55, XC - 0.45, 0.35, 0.45, 0.0, 0.40, M_wood)
-halo('cash_lamp', (XC + 0.2, 1.4, 2.75), 1.1, (0.85, 0.90, 1.0), 0.9)
-lamp('cash_key', (XC - 1.5, -4.0, 3.0), (XC + 0.5, 0, 1.0), (0.80, 0.86, 1.0), 260); lamp('cash_warm', (XC + 2.5, -1.0, 1.6), (XC + 0.8, 0, 1.0), (1.0, 0.8, 0.55), 90, 1.0)
+halo('cash_lamp', (XC + 0.2, 1.4, 2.6), 0.9, (0.85, 0.90, 1.0), 0.7)
+lamp('cash_key', (XC - 1.5, -4.0, 3.0), (XC + 0.5, 0, 1.0), (0.80, 0.86, 1.0), 140); lamp('cash_warm', (XC + 2.5, -1.0, 1.6), (XC + 0.8, 0, 1.0), (1.0, 0.8, 0.55), 90, 1.0)
 
 dad = stickman('dad', (XC - 0.15, 0, 0), 1.72, face=1)
 mom = stickman('mom', (XC + 1.15, 0, 0), 1.60, face=-1)
@@ -55,12 +55,12 @@ kid = stickman('kid', (XC + 1.55, 0, 0), 1.10, face=-1)
 pose(dad, 0.0, 'hold', dur=0); hold(dad, T01_bill); pose(dad, T01_bill + 0.5, dict(torso=-8, neck=-12, armN=60, elbN=50, armF=55, elbF=55))   # leans back
 pose(mom, T01_bill + 0.1, 'stand', dur=0); pose(mom, T01_bill + 0.45, 'shock')
 bill_root = empty('BILL_root', (XC + 0.42, -0.12, 1.22))
-paper = box('BILL_paper', -0.34, 0.34, -0.005, 0.005, -1.05, 0.0, M_paper, origin='top', parent=bill_root)
+paper = box('BILL_paper', -0.40, 0.40, -0.005, 0.005, -1.05, 0.0, M_paper, origin='top', parent=bill_root)
 key(paper, 'scale', 0.0, (1, 1, 0.08)); key(paper, 'scale', T01 + 0.1, (1, 1, 0.08), ip='SINE', ease='EASE_OUT'); key(paper, 'scale', T01_juta, (1, 1, 1.0))
 for k in range(6):
     ln = box(f'BILL_line{k}', -0.26, 0.10 + 0.08 * (k % 2), -0.012, -0.008, -0.14 - 0.11 * k, -0.125 - 0.11 * k, M_inkd, origin='center', parent=bill_root)
     show(ln, T01 + 0.15 + (T01_juta - T01) * (k + 1) / 7)
-tot = text('BILL_total', 'Rp 28.000.000', (0.0, -0.02, -0.90), 0.085, M_red, parent=bill_root); pop(tot, T01_juta + 0.05)
+tot = text('BILL_total', 'Rp 28.000.000', (0.0, -0.02, -0.92), 0.105, M_red, parent=bill_root); pop(tot, T01_juta + 0.05)
 text('BILL_totlab', 'TOTAL', (-0.18, -0.02, -0.80), 0.05, M_inkd, parent=bill_root)
 # S08: the same corner later: father on the bench, the bill on the floor, the piggy bank breaks
 stand_at(dad, T08 - 0.05, (XC - 1.15, 0, -0.39)); pose(dad, T08 - 0.05, 'sad_sit', dur=0)
@@ -89,15 +89,15 @@ for hg, sgn in zip(halves, (-1, 1)):
 
 # ================================================================ HOME: day, child plays by the water tub, mosquito bites
 story_floor('home_floor', XH - 6, XH + 6, (0.20, 0.12, 0.07))
-backdrop('home_wall', XH - 6, XH + 6, 4.0, (0.40, 0.24, 0.14))
-box('HOME_window', XH - 1.6, XH - 0.6, 1.55, 1.58, 1.2, 2.1, flat_mat('home_win', (1.0, 0.85, 0.55), emit=1.4))
+backdrop('home_wall', XH - 6, XH + 6, 4.0, (0.24, 0.14, 0.08))
+box('HOME_window', XH - 1.6, XH - 0.8, 1.55, 1.58, 1.35, 2.15, flat_mat('home_win', (1.0, 0.80, 0.50), emit=0.7))
 halo('home_sun', (XH - 1.1, 1.5, 1.65), 0.9, (1.0, 0.75, 0.40), 1.0)
 M_tubtile = flat_mat('tub_tile', (0.55, 0.62, 0.66))
 for nm, x0, x1, z0, z1 in (('l', -0.55, -0.48, 0.0, 0.72), ('r', 0.48, 0.55, 0.0, 0.72), ('f', -0.48, 0.48, 0.0, 0.06)):
     box('HOME_tub_' + nm, XH + 1.0 + x0, XH + 1.0 + x1, -0.25, 0.45, z0, z1, M_tubtile)
 box('HOME_tub_back', XH + 0.52, XH + 1.48, 0.38, 0.45, 0.06, 0.72, M_tubtile)
 box('HOME_tub_water', XH + 0.52, XH + 1.48, -0.2, 0.38, 0.06, 0.62, flat_mat('tub_water', (0.25, 0.50, 0.70), 0.2, emit=0.2, alpha=0.55))
-lamp('home_key', (XH - 2.0, -4.0, 3.0), (XH, 0, 1.0), (1.0, 0.82, 0.62), 300)
+lamp('home_key', (XH - 2.0, -4.0, 3.0), (XH, 0, 1.0), (1.0, 0.82, 0.62), 170)
 kid_h = stickman('kid_home', (XH - 0.35, 0, 0), 1.10, face=1)
 pose(kid_h, T02, 'play', dur=0)
 ball = sphere('HOME_ball', (XH + 0.05, -0.05, 0.16), 0.13, M_red, seg=16)
@@ -130,7 +130,7 @@ dot = sphere('HOME_bite', (XH + 0.02, -0.12, 0.84), 0.03, M_red, seg=10); pop(do
 # ================================================================ PANEL: KAMAR over DARAH
 story_floor('pnl_floor', XP - 6, XP + 6, (0.03, 0.03, 0.04))
 backdrop('pnl_wall', XP - 6, XP + 6, 4.0, (0.05, 0.05, 0.07))
-lamp('pnl_key', (XP, -4.5, 3.0), (XP, 0, 1.0), (0.95, 0.90, 0.85), 280)
+lamp('pnl_key', (XP, -4.5, 3.0), (XP, 0, 1.0), (0.95, 0.90, 0.85), 200)
 panel('kamar', XP, 1.58, 2.05, 0.80, 'KAMAR')
 panel('darah', XP, 0.55, 2.05, 1.00, 'DI DALAM DARAH')
 box('PNL_mat', XP - 0.45, XP + 0.45, -0.18, 0.3, 1.19, 1.24, flat_mat('mat', (0.45, 0.28, 0.18)))
@@ -173,13 +173,13 @@ for k, x in enumerate((XP - 0.6, XP - 0.1, XP + 0.4, XP + 0.8)):
 
 # ================================================================ WAKE: morning, fever gone, then the red light of the critical phase
 story_floor('wake_floor', XW - 6, XW + 6, (0.16, 0.11, 0.08))
-backdrop('wake_wall', XW - 6, XW + 6, 4.0, (0.30, 0.22, 0.16))
-box('WAKE_window', XW + 0.6, XW + 1.4, 1.55, 1.58, 1.3, 2.1, flat_mat('wake_win', (1.0, 0.92, 0.75), emit=1.3))
+backdrop('wake_wall', XW - 6, XW + 6, 4.0, (0.19, 0.13, 0.09))
+box('WAKE_window', XW + 0.7, XW + 1.4, 1.55, 1.58, 1.45, 2.15, flat_mat('wake_win', (1.0, 0.90, 0.72), emit=0.7))
 halo('wake_sun', (XW + 1.0, 1.5, 1.7), 0.8, (1.0, 0.85, 0.6), 0.9)
 box('WAKE_mat', XW - 1.0, XW + 0.3, -0.3, 0.4, 0.0, 0.06, flat_mat('mat2', (0.45, 0.28, 0.18)))
-lamp('wake_key', (XW - 2.0, -4.0, 3.0), (XW, 0, 1.0), (1.0, 0.88, 0.75), 300)
+lamp('wake_key', (XW - 2.0, -4.0, 3.0), (XW, 0, 1.0), (1.0, 0.88, 0.75), 170)
 red_l = lamp('wake_red', (XW, -3.0, 2.5), (XW - 0.3, 0, 0.6), (1.0, 0.08, 0.05), 0)
-for t_, e in ((0.0, 0), (T05_but - 0.1, 0), (T05_but + 0.3, 900), (T05_crit, 500), (T05_crit + 0.3, 1100), (T06, 1100)):
+for t_, e in ((0.0, 0), (T05_but - 0.1, 0), (T05_but + 0.3, 260), (T05_crit, 150), (T05_crit + 0.3, 330), (T06, 330)):
     red_l.data.energy = e; red_l.data.keyframe_insert('energy', frame=fr(t_))
 kid_w = stickman('kid_wake', (XW - 0.75, 0, 0.06), 1.10, face=1)
 stand_at(kid_w, 0.0, (XW + 0.2, 0, 0.13), rot_y=-90); pose(kid_w, 0.0, 'lie', dur=0)
@@ -191,7 +191,7 @@ tag('WAKE_tag', [('FASE KRITIS', 2.4, M_white)], (XW - 0.2, -0.4, 2.05), T05_cri
 
 # ================================================================ ICU: cold blue-grey, monitor, IV, parents
 story_floor('icu_floor', XI - 6, XI + 6, (0.06, 0.08, 0.10))
-backdrop('icu_wall', XI - 6, XI + 6, 4.0, (0.12, 0.17, 0.20))
+backdrop('icu_wall', XI - 6, XI + 6, 4.0, (0.07, 0.10, 0.12))
 M_bed = flat_mat('bed', (0.70, 0.74, 0.78), emit=0.15)
 box('ICU_bed', XI - 0.9, XI + 0.5, -0.3, 0.5, 0.55, 0.68, M_bed); box('ICU_bed_leg1', XI - 0.85, XI - 0.78, 0.0, 0.1, 0.0, 0.55, M_bed); box('ICU_bed_leg2', XI + 0.38, XI + 0.45, 0.0, 0.1, 0.0, 0.55, M_bed)
 kid_i = stickman('kid_icu', (XI + 0.35, 0, 0.74), 1.10, face=1, shadow=False)
@@ -215,12 +215,12 @@ trace = tube('ICU_trace', pts, 0.006, M_trace, parent=mon, res=2); extend(trace,
 glow(M_trace, [(T07_life - 0.2, 2.0), (T07_life, 2.4), (T07_icu, 2.0)])
 dad_i = stickman('dad_icu', (XI - 1.45, 0.3, 0), 1.72, face=1); mom_i = stickman('mom_icu', (XI - 1.85, 0.35, 0), 1.60, face=1)
 pose(mom_i, T07, 'stand', dur=0); pose(mom_i, T07_life + 0.1, 'shock', dur=0.35); pose(dad_i, T07, 'stand', dur=0); pose(dad_i, T07_life + 0.2, 'hug', dur=0.4)
-sign_icu = text('ICU_sign', 'RUANG INTENSIF', (XI - 0.2, 1.5, 2.45), 0.11, flat_mat('icu_sign', (0.6, 0.9, 1.0), emit=1.2)); pop(sign_icu, T07_icu)
-lamp('icu_key', (XI - 1.0, -4.0, 3.2), (XI - 0.2, 0, 0.9), (0.70, 0.85, 1.0), 280)
+sign_icu = text('ICU_sign', 'RUANG INTENSIF', (XI - 0.2, 1.5, 2.35), 0.16, flat_mat('icu_sign', (0.6, 0.9, 1.0), emit=1.2)); pop(sign_icu, T07_icu)
+lamp('icu_key', (XI - 1.0, -4.0, 3.2), (XI - 0.2, 0, 0.9), (0.70, 0.85, 1.0), 170)
 
 # ================================================================ BATH: drain and close the tub
 story_floor('bath_floor', XB - 6, XB + 6, (0.12, 0.14, 0.15))
-backdrop('bath_wall', XB - 6, XB + 6, 4.0, (0.34, 0.40, 0.44))
+backdrop('bath_wall', XB - 6, XB + 6, 4.0, (0.20, 0.24, 0.27))
 for nm, x0, x1, z0, z1 in (('l', -0.70, -0.62, 0.0, 0.85), ('r', 0.62, 0.70, 0.0, 0.85), ('f', -0.62, 0.62, 0.0, 0.07)):
     box('BATH_tub_' + nm, XB + 0.4 + x0, XB + 0.4 + x1, -0.3, 0.5, z0, z1, flat_mat('bath_tile', (0.62, 0.70, 0.74)))
 lvl = level_box('LVL_bath', 0.75); lvl.location.x = XB
@@ -229,7 +229,7 @@ level(lvl, [(T09_drain, 0.75), (T09_drain + 0.9, 0.08)])
 lar = particles('BATH_larva', 8, (XB - 0.1, -0.15, 0.2), (XB + 0.9, 0.2, 0.7), 0.022, flat_mat('larva', (0.10, 0.08, 0.06)), T09 - 0.3, T09_drain + 0.5, stagger=0.2)
 lid = box('BATH_lid', -0.72, 0.72, -0.34, 0.54, 0.0, 0.05, M_wood)
 travel(lid, [(0.0, (XB + 3.2, 0, 0.86)), (T09_close, (XB + 3.2, 0, 0.86)), (T09_close + 0.55, (XB + 0.4, 0, 0.86))])
-lamp('bath_key', (XB - 1.5, -4.0, 3.0), (XB, 0, 1.0), (1.0, 0.95, 0.85), 330)
+lamp('bath_key', (XB - 1.5, -4.0, 3.0), (XB, 0, 1.0), (1.0, 0.95, 0.85), 200)
 halo('bath_lamp', (XB - 0.5, 1.5, 2.6), 0.9, (1.0, 0.95, 0.85), 0.8)
 dad_b = stickman('dad_bath', (XB - 0.65, 0, 0), 1.72, face=1)
 stand_at(dad_b, 0.0, (XB - 0.65, 0, -0.52)); pose(dad_b, 0.0, 'crouch', dur=0)
@@ -241,7 +241,7 @@ pose(mom_b, T09_close - 0.2, 'stand', dur=0); pose(mom_b, T09_close + 0.2, 'reac
 pose(kid_b, T09_check, 'stand', dur=0); pose(kid_b, T09_check + 0.4, 'reach', dur=0.35)
 
 # ================================================================ transitions, closing card
-dips([T02, T03, T05, T06, T07, T08, T09])
+dips([T02, T03, T05, T06, T07, T08, T09]); vignette(0.6)
 blackout(T09_end + 0.15, T09_end + 0.6, alpha=0.9)
 M_cardw = flat_mat('card_w', (1, 1, 1), emit=1.0); M_cardr = flat_mat('card_r', RED, emit=1.4)
 hud_label('card', [('WASPADA SAAT DEMAM TURUN', 0.020, M_cardr), ('sakit perut hebat - muntah terus', 0.0135, M_cardw),

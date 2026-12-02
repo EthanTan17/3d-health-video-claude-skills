@@ -1,0 +1,17 @@
+# red words (typewriter / cards style): sentence id, word, which occurrence (default 1)
+S01 dua
+S01 puluh
+S01 delapan
+S01 juta
+S01 rupiah
+S02 nyamuk
+S03 dengue
+S04 turun
+S05 kritis
+S06 bocor
+S07 merenggut
+S07 nyawa
+S08 habis
+S09 menguras
+S09 menutup
+S09 periksa

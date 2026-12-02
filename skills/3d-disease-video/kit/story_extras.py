@@ -12,8 +12,8 @@ Side view: figures stand in the XZ plane at y = 0 and face +X (face=+1) or -X (f
 positive = forward (toward the way the figure faces): arms swing forward / up, legs swing forward, torso leans forward,
 knees bend back, elbows bend forward. Hip height is half the figure height.
 """
-M_stick = new_mat('stick_near', (0.97, 0.97, 0.96), 0.5, emit=0.55)
-M_stick_far = new_mat('stick_far', (0.72, 0.72, 0.74), 0.6, emit=0.25)
+M_stick = new_mat('stick_near', (0.93, 0.93, 0.92), 0.6, emit=0.95)
+M_stick_far = new_mat('stick_far', (0.66, 0.66, 0.68), 0.7, emit=0.45)
 M_shadow = new_mat('stick_shadow', (0.0, 0.0, 0.0), 1.0, alpha=0.45)
 
 POSES = {
@@ -104,21 +104,21 @@ def halo(name, loc, r, color, strength=1.2):
     tc = nt.nodes.new('ShaderNodeTexCoord'); gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'
     mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0 / r, 1.0 / r, 1.0 / r)
     nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], gr.inputs['Vector'])
-    nt.links.new(gr.outputs['Fac'], b.inputs['Alpha'])
+    nt.links.new(gr.outputs['Fac'], b.inputs['Alpha']); b.inputs['Base Color'].default_value = (0, 0, 0, 1); b.inputs['Roughness'].default_value = 1.0
     o = sphere('ENV_halo_' + name, loc, r, m, sy=0.02, seg=24); o.visible_shadow = False; return o
 
 def shade_disc(name, loc, r):
     o = sphere('ENV_shade_' + name, loc, r, M_shadow, sy=0.45, sz=0.01, seg=16); o.visible_shadow = False; return o
 
-def panel(name, cx, cz, w, h, label, y=0.4, back=(0.05, 0.06, 0.09), frame=(0.72, 0.74, 0.78)):
+def panel(name, cx, cz, w, h, label, y=0.4, back=(0.05, 0.06, 0.09), frame=(0.72, 0.74, 0.78), label_size=0.08):
     """Framed rectangle in the picture plane (split-screen look) with a dark back at depth y and a small label top-left.
     Put the panel's content between y = -0.2 and y - 0.05 inside its rectangle."""
     mf = flat_mat(name + '_frame', frame, emit=0.4); b = 0.018
     box(f'PNL_{name}_back', cx - w / 2, cx + w / 2, y, y + 0.02, cz - h / 2, cz + h / 2, flat_mat(name + '_back', back))
     for nm, x0, x1, z0, z1 in (('t', -w / 2, w / 2, h / 2 - b, h / 2), ('b', -w / 2, w / 2, -h / 2, -h / 2 + b), ('l', -w / 2, -w / 2 + b, -h / 2, h / 2), ('r', w / 2 - b, w / 2, -h / 2, h / 2)):
         box(f'PNL_{name}_{nm}', cx + x0, cx + x1, -0.30, -0.28, cz + z0, cz + z1, mf)
-    lb = text(f'PNL_{name}_label', label, (0, 0, 0), 0.055, flat_mat(name + '_lab', frame, emit=0.6))
-    lb.data.align_x = 'LEFT'; lb.location = (cx - w / 2 + 0.06, -0.29, cz + h / 2 - 0.08)
+    lb = text(f'PNL_{name}_label', label, (0, 0, 0), label_size, flat_mat(name + '_lab', frame, emit=0.6))
+    lb.data.align_x = 'LEFT'; lb.location = (cx - w / 2 + 0.06, -0.29, cz + h / 2 - 0.05 - label_size)
     return lb
 
 def dips(times, d=0.22):
@@ -128,3 +128,15 @@ def dips(times, d=0.22):
     pts = [(0.0, (0, 0, 0), 0.0)]
     for t in sorted(times): pts += [(t - d, (0, 0, 0), 0.0), (t - 0.02, (0, 0, 0), 1.0), (t + 0.02, (0, 0, 0), 1.0), (t + d, (0, 0, 0), 0.0)]
     tint(m, pts); return s
+
+def vignette(strength=0.55, depth=1.3):
+    """Screen-fixed dark rim (the moody look): transparent in the middle, darker toward the corners. Behind the HUD labels."""
+    m = new_mat('vignette', (0.0, 0.0, 0.0), 1.0); nt = m.node_tree; b = bsdf_of(m)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'
+    sx, sy = 1.0 / (ASPECT * depth * 0.62), 1.0 / (depth * 0.62); mp.inputs['Scale'].default_value = (sx, sy, 1.0)
+    inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; mul.use_clamp = True; mul.inputs[1].default_value = strength * 1.6
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], gr.inputs['Vector'])
+    nt.links.new(gr.outputs['Fac'], inv.inputs[1]); nt.links.new(inv.outputs[0], mul.inputs[0]); nt.links.new(mul.outputs[0], b.inputs['Alpha'])
+    s = box('HUD_vignette', -ASPECT * depth, ASPECT * depth, -depth, depth, -0.001, 0.0, m, origin='center', parent=cam); s.location = (0, 0, -depth)
+    return s
