@@ -55,12 +55,12 @@ kid = stickman('kid', (XC + 1.55, 0, 0), 1.10, face=-1)
 pose(dad, 0.0, 'hold', dur=0); hold(dad, T01_bill); pose(dad, T01_bill + 0.5, dict(torso=-8, neck=-12, armN=60, elbN=50, armF=55, elbF=55))   # leans back
 pose(mom, T01_bill + 0.1, 'stand', dur=0); pose(mom, T01_bill + 0.45, 'shock')
 bill_root = empty('BILL_root', (XC + 0.42, -0.12, 1.22))
-paper = box('BILL_paper', -0.40, 0.40, -0.005, 0.005, -1.05, 0.0, M_paper, origin='top', parent=bill_root)
+paper = box('BILL_paper', -0.46, 0.46, -0.005, 0.005, -1.05, 0.0, M_paper, origin='top', parent=bill_root)
 key(paper, 'scale', 0.0, (1, 1, 0.08)); key(paper, 'scale', T01 + 0.1, (1, 1, 0.08), ip='SINE', ease='EASE_OUT'); key(paper, 'scale', T01_juta, (1, 1, 1.0))
 for k in range(6):
     ln = box(f'BILL_line{k}', -0.26, 0.10 + 0.08 * (k % 2), -0.012, -0.008, -0.14 - 0.11 * k, -0.125 - 0.11 * k, M_inkd, origin='center', parent=bill_root)
     show(ln, T01 + 0.15 + (T01_juta - T01) * (k + 1) / 7)
-tot = text('BILL_total', 'Rp 28.000.000', (0.0, -0.02, -0.92), 0.105, M_red, parent=bill_root); pop(tot, T01_juta + 0.05)
+tot = text('BILL_total', 'Rp 28.000.000', (0.0, -0.02, -0.92), 0.13, M_red, parent=bill_root); pop(tot, T01_juta + 0.05)
 text('BILL_totlab', 'TOTAL', (-0.18, -0.02, -0.80), 0.05, M_inkd, parent=bill_root)
 # S08: the same corner later: father on the bench, the bill on the floor, the piggy bank breaks
 stand_at(dad, T08 - 0.05, (XC - 1.15, 0, -0.39)); pose(dad, T08 - 0.05, 'sad_sit', dur=0)
@@ -232,10 +232,10 @@ travel(lid, [(0.0, (XB + 3.2, 0, 0.86)), (T09_close, (XB + 3.2, 0, 0.86)), (T09_
 lamp('bath_key', (XB - 1.5, -4.0, 3.0), (XB, 0, 1.0), (1.0, 0.95, 0.85), 200)
 halo('bath_lamp', (XB - 0.5, 1.5, 2.6), 0.9, (1.0, 0.95, 0.85), 0.8)
 dad_b = stickman('dad_bath', (XB - 0.65, 0, 0), 1.72, face=1)
-stand_at(dad_b, 0.0, (XB - 0.65, 0, -0.52)); pose(dad_b, 0.0, 'crouch', dur=0)
+stand_at(dad_b, 0.0, (XB - 0.70, 0, -0.44)); pose(dad_b, 0.0, 'crouch', dur=0)
 t = T09; k = 0
 while t < T09_close:
-    pose(dad_b, t, dict(armN=70 if k % 2 else 95, elbN=20 if k % 2 else 5), dur=0); t += 0.3; k += 1
+    pose(dad_b, t, dict(armN=68 if k % 2 else 90, elbN=25 if k % 2 else 8), dur=0); t += 0.3; k += 1
 mom_b = stickman('mom_bath', (XB + 1.45, 0, 0), 1.60, face=-1); kid_b = stickman('kid_bath', (XB + 1.85, 0, 0), 1.10, face=-1)
 pose(mom_b, T09_close - 0.2, 'stand', dur=0); pose(mom_b, T09_close + 0.2, 'reach', dur=0.35); pose(mom_b, T09_check + 0.1, 'stand', dur=0.35)
 pose(kid_b, T09_check, 'stand', dur=0); pose(kid_b, T09_check + 0.4, 'reach', dur=0.35)

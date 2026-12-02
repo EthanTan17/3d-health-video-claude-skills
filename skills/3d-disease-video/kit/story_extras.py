@@ -21,10 +21,10 @@ POSES = {
     'shock':   dict(torso=-6, neck=-8, armN=150, elbN=125, armF=150, elbF=125, legN=6, kneeN=4, legF=-6, kneeF=4),
     'hold':    dict(torso=0, neck=10, armN=55, elbN=55, armF=50, elbF=60, legN=0, kneeN=0, legF=0, kneeF=0),     # holding paper in front
     'sit':     dict(torso=5, neck=0, armN=30, elbN=40, armF=25, elbF=40, legN=90, kneeN=90, legF=86, kneeF=86),
-    'sad_sit': dict(torso=38, neck=30, armN=55, elbN=70, armF=50, elbF=70, legN=90, kneeN=90, legF=86, kneeF=86),
+    'sad_sit': dict(torso=24, neck=38, armN=38, elbN=35, armF=34, elbF=40, legN=88, kneeN=88, legF=84, kneeF=84),
     'lie':     dict(torso=0, neck=0, armN=8, elbN=6, armF=-8, elbF=6, legN=0, kneeN=0, legF=0, kneeF=0),
     'sit_up':  dict(torso=10, neck=0, armN=-20, elbN=10, armF=-25, elbF=10, legN=90, kneeN=0, legF=90, kneeF=0),  # sitting on a mat, legs out
-    'crouch':  dict(torso=45, neck=10, armN=70, elbN=20, armF=60, elbF=30, legN=110, kneeN=140, legF=100, kneeF=135),
+    'crouch':  dict(torso=28, neck=8, armN=80, elbN=15, armF=70, elbF=25, legN=88, kneeN=92, legF=-12, kneeF=100),   # kneeling on the far knee
     'reach':   dict(torso=8, neck=5, armN=95, elbN=5, armF=80, elbF=15, legN=8, kneeN=6, legF=-8, kneeF=6),
     'hug':     dict(torso=10, neck=8, armN=80, elbN=70, armF=75, elbF=75, legN=0, kneeN=0, legF=0, kneeF=0),
     'play':    dict(torso=4, neck=-10, armN=120, elbN=20, armF=-30, elbF=20, legN=20, kneeN=30, legF=-15, kneeF=10),
