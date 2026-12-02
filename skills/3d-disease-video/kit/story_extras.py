@@ -89,10 +89,10 @@ def walk(p, t0, t1, step=0.42, amp=24):
 def flat_mat(name, color, rough=0.85, emit=0.0, alpha=1.0):
     return new_mat(name, color, rough, emit=emit, spec=0.15, alpha=alpha)
 
-def story_floor(name, x0, x1, color, gloss=0.28, y1=6.0):
-    """Floor that softly reflects the figures (the wet-floor look)."""
+def story_floor(name, x0, x1, color, gloss=0.28, y1=6.0, y0=-3.0):
+    """Floor that softly reflects the figures (the wet-floor look). With a long lens, start it far in front (y0 = -16)."""
     m = new_mat(name + '_mat', color, gloss, spec=0.6)
-    return box('ENV_' + name, x0, x1, -3.0, y1, -0.05, 0.0, m)
+    return box('ENV_' + name, x0, x1, y0, y1, -0.05, 0.0, m)
 
 def backdrop(name, x0, x1, z1, color, y=1.6, emit=0.0):
     """Flat back wall in one colour."""
@@ -140,3 +140,84 @@ def vignette(strength=0.55, depth=1.3):
     nt.links.new(gr.outputs['Fac'], inv.inputs[1]); nt.links.new(inv.outputs[0], mul.inputs[0]); nt.links.new(mul.outputs[0], b.inputs['Alpha'])
     s = box('HUD_vignette', -ASPECT * depth, ASPECT * depth, -depth, depth, -0.001, 0.0, m, origin='center', parent=cam); s.location = (0, 0, -depth)
     return s
+
+# ================================================================ flat vector look (v0.3): no lamps, uniform ambient, outlines, long lens, letterbox
+def flat_look(ambient=1.0, sky=(0.0, 0.0, 0.0), lens=80):
+    """Shade everything flat like a vector illustration: hide every lamp, light the scene with a uniform white environment
+    that only diffuse rays see (camera and reflections see `sky`), kill specular highlights (floors keep theirs), long lens."""
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT': o.hide_render = True
+    for m in bpy.data.materials:
+        if not m.node_tree: continue
+        b = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if b is None or m.name.endswith('_floor_mat'): continue
+        for k in ('Specular IOR Level', 'Specular'):
+            if k in b.inputs: b.inputs[k].default_value = 0.0; break
+        b.inputs['Roughness'].default_value = 1.0
+    nt = sc.world.node_tree; N = nt.nodes; L = nt.links
+    out = next(n for n in N if n.type == 'OUTPUT_WORLD')
+    lp = N.new('ShaderNodeLightPath'); amb = N.new('ShaderNodeBackground'); amb.inputs['Color'].default_value = (1, 1, 1, 1); amb.inputs['Strength'].default_value = ambient
+    vis = N.new('ShaderNodeBackground'); vis.inputs['Color'].default_value = (*sky, 1); mx = N.new('ShaderNodeMixShader')
+    L.new(lp.outputs['Is Diffuse Ray'], mx.inputs[0]); L.new(vis.outputs[0], mx.inputs[1]); L.new(amb.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
+    cam_d.lens = lens
+
+M_outline = None
+def outline(objs, width=0.012, color=(0.02, 0.02, 0.03)):
+    """Dark contour around objects (inverted hull: a flipped, slightly thicker shell that only shows its back faces)."""
+    global M_outline
+    if M_outline is None:
+        M_outline = bpy.data.materials.new('outline'); M_outline.use_nodes = True; nt = M_outline.node_tree
+        for n in list(nt.nodes): nt.nodes.remove(n)
+        o_ = nt.nodes.new('ShaderNodeOutputMaterial'); ge = nt.nodes.new('ShaderNodeNewGeometry'); tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+        em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*color, 1); mx = nt.nodes.new('ShaderNodeMixShader')
+        nt.links.new(ge.outputs['Backfacing'], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], o_.inputs[0])
+    for o in objs:
+        if o.type not in ('MESH', 'CURVE', 'FONT') or o.data is None: continue
+        if any(md.type == 'SOLIDIFY' and md.name == 'outline' for md in o.modifiers): continue
+        try:
+            n = len(o.data.materials); o.data.materials.append(M_outline)
+            md = o.modifiers.new('outline', 'SOLIDIFY'); md.thickness = width; md.offset = 1.0; md.use_flip_normals = True; md.material_offset = n
+        except Exception as ex: print('outline skipped', o.name, ex)
+        o.visible_shadow = False if o.name.startswith('HUD_') else o.visible_shadow
+
+def outline_figure(p, width=0.012):
+    outline([o for o in bpy.data.objects if o.name.startswith('FIG_' + p['root'].name[4:] + '_') and not o.name.endswith('_shadow')], width)
+
+def letterbox(top=0.18):
+    """Black band across the top of the screen (the captions sit in it)."""
+    m = new_mat('letterbox', (0, 0, 0), 1.0); d = 1.0
+    b = box('HUD_letterbox', -ASPECT * d, ASPECT * d, 0.5 * d - top * d, 0.6 * d, -0.001, 0.0, m, parent=cam, origin='center')
+    b.location = (0, 0, -d + 0.002); return b
+
+def lit_windows(name, x0, x1, z0, z1, y, rows, cols, color=(1.0, 0.82, 0.45), frac=0.35, seed=3, size=0.06):
+    """Grid of small glowing windows (city at night, a building across the street)."""
+    rnd = random.Random(seed); m = flat_mat(name + '_win', color, emit=1.6)
+    for i in range(cols):
+        for j in range(rows):
+            if rnd.random() < frac:
+                x = x0 + (x1 - x0) * (i + 0.5) / cols; z = z0 + (z1 - z0) * (j + 0.5) / rows
+                box(f'ENV_{name}_w{i}_{j}', x - size / 2, x + size / 2, y - 0.01, y, z - size * 0.7, z + size * 0.7, m)
+
+def skyline(name, x0, x1, y, color, seed=7, hmin=0.8, hmax=2.4, zbase=0.0, windows=True):
+    """Row of flat building silhouettes with a few lit windows."""
+    rnd = random.Random(seed); m = flat_mat(name + '_bld', color); x = x0
+    while x < x1:
+        w = rnd.uniform(0.35, 0.8); h = rnd.uniform(hmin, hmax)
+        box(f'ENV_{name}_b{x:.2f}', x, x + w, y, y + 0.05, zbase, zbase + h, m)
+        if windows: lit_windows(f'{name}{x:.2f}', x + 0.05, x + w - 0.05, zbase + 0.15, zbase + h - 0.1, y - 0.001, int(h / 0.22), max(1, int(w / 0.16)), frac=0.3, seed=int(x * 100))
+        x += w + rnd.uniform(0.0, 0.12)
+
+def door(name, x, y, w=0.85, h=2.05, color=(0.24, 0.16, 0.10), frame=(0.10, 0.07, 0.05), label=None):
+    """Flat door with frame, two panels and a knob (wall props)."""
+    box(f'ENV_{name}_frame', x - w / 2 - 0.06, x + w / 2 + 0.06, y - 0.01, y, 0.0, h + 0.06, flat_mat(name + '_fr', frame))
+    box(f'ENV_{name}_leaf', x - w / 2, x + w / 2, y - 0.02, y - 0.01, 0.0, h, flat_mat(name + '_lf', color))
+    pm = flat_mat(name + '_pn', tuple(c * 0.8 for c in color))
+    for z0, z1 in ((0.15, 0.95), (1.1, 1.9)): box(f'ENV_{name}_p{z0}', x - w / 2 + 0.1, x + w / 2 - 0.1, y - 0.025, y - 0.02, z0, z1, pm)
+    sphere(f'ENV_{name}_knob', (x + w / 2 - 0.1, y - 0.04, 1.0), 0.03, flat_mat(name + '_kn', (0.85, 0.75, 0.45), emit=0.5), seg=10)
+    if label: text(f'ENV_{name}_lab', label, (x, y - 0.03, h + 0.22), 0.09, flat_mat(name + '_lb', (0.85, 0.86, 0.9), emit=0.6))
+
+def bob(p, t0, t1, amp=0.008, period=1.6):
+    """Breathing: the hip rises and falls a little (separate channel from the pose rotations)."""
+    hp = p['J']['hip']; z0 = hp.location.z; t = t0; k = 0
+    while t <= t1:
+        key(hp, 'location', t, (0, 0, z0 + (amp if k % 2 else 0.0)), ip='SINE', ease='EASE_IN_OUT'); t += period / 2; k += 1
