@@ -155,7 +155,7 @@ def flat_look(ambient=1.0, sky=(0.0, 0.0, 0.0), lens=80):
             if k in b.inputs: b.inputs[k].default_value = 0.0; break
         b.inputs['Roughness'].default_value = 1.0
     nt = sc.world.node_tree; N = nt.nodes; L = nt.links
-    out = next(n for n in N if n.type == 'OUTPUT_WORLD')
+    out = next((n for n in N if n.type == 'OUTPUT_WORLD'), None) or N.new('ShaderNodeOutputWorld')
     lp = N.new('ShaderNodeLightPath'); amb = N.new('ShaderNodeBackground'); amb.inputs['Color'].default_value = (1, 1, 1, 1); amb.inputs['Strength'].default_value = ambient
     vis = N.new('ShaderNodeBackground'); vis.inputs['Color'].default_value = (*sky, 1); mx = N.new('ShaderNodeMixShader')
     L.new(lp.outputs['Is Diffuse Ray'], mx.inputs[0]); L.new(vis.outputs[0], mx.inputs[1]); L.new(amb.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
