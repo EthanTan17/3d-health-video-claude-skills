@@ -178,7 +178,6 @@ def outline(objs, width=0.012, color=(0.02, 0.02, 0.03)):
             n = len(o.data.materials); o.data.materials.append(M_outline)
             md = o.modifiers.new('outline', 'SOLIDIFY'); md.thickness = width; md.offset = 1.0; md.use_flip_normals = True; md.material_offset = n
         except Exception as ex: print('outline skipped', o.name, ex)
-        o.visible_shadow = False if o.name.startswith('HUD_') else o.visible_shadow
 
 def outline_figure(p, width=0.012):
     outline([o for o in bpy.data.objects if o.name.startswith('FIG_' + p['root'].name[4:] + '_') and not o.name.endswith('_shadow')], width)
