@@ -49,19 +49,19 @@ for r, sg in ((father, -1), (mother, 1)):                                       
         key(r, 'location', t, p, ip=ip, ease='EASE_OUT' if ip == 'SINE' else None)
 
 BILL_AT = (XB, -0.35, 1.28)
-bill = empty('BILL_root', (BILL_AT[0], BILL_AT[1], BILL_AT[2] + 4.0)); bill.scale = (0.8, 0.8, 0.8)
+bill = empty('BILL_root', (BILL_AT[0], BILL_AT[1], BILL_AT[2] + 4.0)); bill.scale = (1.0, 1.0, 1.0)
 box('BILL_paper', -0.62, 0.62, -0.01, 0.01, 0.0, 1.25, M_paper, parent=bill)
 box('BILL_band', -0.62, 0.62, -0.02, -0.011, 1.05, 1.25, M_red_ink, parent=bill)
-text('BILL_title', 'TAGIHAN RUMAH SAKIT', (0, -0.03, 1.15), 0.075, M_white, parent=bill)
+text('BILL_title', 'TAGIHAN RUMAH SAKIT', (0, -0.03, 1.15), 0.09, M_white, parent=bill)
 for k, (a, b) in enumerate((('Rawat inap', '4 hari'), ('Ruang intensif', '1 hari'), ('Lab & obat', ''), ('Infus & tindakan', ''))):
-    text(f'BILL_l{k}', a, (-0.25, -0.02, 0.92 - k * 0.12), 0.055, M_inkd, parent=bill)
-    if b: text(f'BILL_r{k}', b, (0.36, -0.02, 0.92 - k * 0.12), 0.055, M_inkd, parent=bill)
-box('BILL_rule', -0.52, 0.52, -0.02, -0.011, 0.38, 0.39, M_inkd, parent=bill)
-text('BILL_total', 'TOTAL', (-0.36, -0.02, 0.24), 0.07, M_inkd, parent=bill)
+    text(f'BILL_l{k}', a, (-0.22, -0.02, 0.92 - k * 0.12), 0.068, M_inkd, parent=bill)
+    if b: text(f'BILL_r{k}', b, (0.40, -0.02, 0.92 - k * 0.12), 0.068, M_inkd, parent=bill)
+box('BILL_rule', -0.52, 0.52, -0.02, -0.011, 0.42, 0.43, M_inkd, parent=bill)
+text('BILL_total', 'TOTAL', (0, -0.02, 0.33), 0.075, M_inkd, parent=bill)
 AMOUNTS = ['Rp 1.250.000', 'Rp 4.800.000', 'Rp 9.300.000', 'Rp 15.700.000', 'Rp 21.400.000', 'Rp 26.900.000', 'Rp 28.000.000']
 roll = [T01 + 0.15 + k * (T01_juta - T01 - 0.15) / (len(AMOUNTS) - 1) for k in range(len(AMOUNTS))]
 for k, (amt, t) in enumerate(zip(AMOUNTS, roll)):
-    o = text(f'BILL_amt{k}', amt, (0.20, -0.025, 0.10), 0.10, M_red_ink if k == len(AMOUNTS) - 1 else M_inkd, parent=bill)
+    o = text(f'BILL_amt{k}', amt, (0, -0.025, 0.14), 0.15, M_red_ink if k == len(AMOUNTS) - 1 else M_inkd, parent=bill)
     show(o, t, roll[k + 1] if k + 1 < len(roll) else None)
 for t, z, ip in ((T01, BILL_AT[2] + 4.0, 'SINE'), (T01 + 0.45, BILL_AT[2], 'SINE'), (T02 - 0.05, BILL_AT[2], 'CONSTANT'), (T02, BILL_AT[2] + 30, 'CONSTANT'),
                  (T08 - 0.05, BILL_AT[2] + 30, 'CONSTANT'), (T08, BILL_AT[2] + 4.0, 'SINE'), (T08 + 0.40, BILL_AT[2], 'SINE')):
@@ -76,7 +76,7 @@ def half_shell(name, r, side, m, sx=1.0, sy=1.0, sz=1.0, parent=None):
     bm.to_mesh(me); bm.free(); return link(bpy.data.objects.new(name, me), m, parent)
 
 M_pig = new_mat('piggy', (0.98, 0.55, 0.66), 0.4, spec=0.5)
-pig = empty('PIG_root', (XB + 0.62, -1.0, 0.95)); halves = []
+pig = empty('PIG_root', (XB + 0.80, -0.75, 0.80)); pig.scale = (0.8, 0.8, 0.8); halves = []
 for side in (-1, 1):
     hg = empty(f'PIG_hinge{side}', (0, 0, -0.34), parent=pig)                  # hinge at the belly: the halves fall apart sideways
     half_shell(f'PIG_half{side}', 0.38, side, M_pig, sx=1.25, sy=0.95, sz=0.9, parent=hg).location = (0, 0, 0.34)
@@ -133,7 +133,7 @@ def mosquito(name, loc):
     return r, wings
 
 mos, wings = mosquito('aedes', (XM - 3.0, -0.5, 2.0)); mos.scale = (1.3, 1.3, 1.3)
-LAND = (XM - 0.30, -0.5, 0.72)
+LAND = (XM + 0.15, -0.5, 0.72)
 travel(mos, [(0.0, (XM - 3.0, -0.5, 2.0)), (T02, (XM - 3.0, -0.5, 2.0)), (T02_bite - 0.15, LAND)])
 key(mos, 'location', T02_bite + 0.6, LAND, ip='LINEAR'); key(mos, 'location', T02_bite + 0.9, (LAND[0], LAND[1], LAND[2] - 0.08), ip='SINE', ease='EASE_IN_OUT')
 for hg, sg in wings:                                                            # buzzing while flying, folded after landing
@@ -149,7 +149,10 @@ for k in range(6):
 ZB, RB = 1.0, 0.55
 artery('blood', XD - 6, XD + 6, ZB, RB, 0.14)
 for j, ln in enumerate(lumen_lanes(XD - 6, XD + 6, ZB, RB, n=3)): rbc_flow(f'blood_rbc{j}', ln, T03 - 0.3, T05 + 0.1, speed=1.6, gap=0.85)
-vs = swarm(lambda n, p: virus(n, p, 0.09, spikes=12), 'blood_v', (XD, 0.22, ZB), 14, 1.6, T03_blood, T03_fever + 0.6, seed=12)
+rv = random.Random(12); vs = []
+for k in range(14):                                                             # viruses spread through the lumen only
+    v = virus(f'blood_v{k}', (XD + rv.uniform(-2.0, 2.0), RB * rv.uniform(0.2, 0.45), ZB + rv.uniform(-0.33, 0.33)), 0.09, spikes=12)
+    pop(v, T03_blood + (T03_fever + 0.6 - T03_blood) * k / 14); vs.append(v)
 for k, v in enumerate(vs): drift(v, T03_fever, T05, amp=0.05, period=1.2 + 0.1 * (k % 4))
 M_plt = new_mat('platelet', (0.98, 0.86, 0.55), 0.4, emit=0.5)
 rnd_ = random.Random(21); plts = []
@@ -164,7 +167,7 @@ ZL, RL = 1.0, 0.45
 artery('leak', XL - 6, XL + 6, ZL, RL, 0.10)
 for j, ln in enumerate(lumen_lanes(XL - 6, XL + 6, ZL, RL, n=2)): rbc_flow(f'leak_rbc{j}', ln, T06 - 0.3, T07, speed=1.4, gap=0.80)
 for j, ln in enumerate(lumen_lanes(XL - 6, XL + 6, ZL, RL, n=3)): rbc_flow(f'leak_rbc_x{j}', ln, T06_seep, T07, speed=0.9, gap=0.55)   # thicker blood
-M_plasma = water_material('plasma', (0.95, 0.85, 0.45), 0.55)
+M_plasma = new_mat('plasma', (1.0, 0.86, 0.35), 0.35, emit=0.7, alpha=0.75)
 for k, x in enumerate((XL - 1.6, XL - 0.5, XL + 0.6, XL + 1.7)):
     pore = sphere(f'LEAK_pore{k}', (x, -0.01, ZL - RL - 0.05), 0.05, M_bad, sy=0.3, seg=10); pop(pore, T06_leak + 0.08 * k)
     for i in range(4):
@@ -189,7 +192,6 @@ travel(lid, [(0.0, (XT + 3.0, 0.6, 1.3)), (T09_close, (XT + 3.0, 0.6, 1.3)), (T0
 # ================================================================ HUD
 go = stage_meter('stage', ['DEMAM', 'TROMBOSIT', 'KRITIS', 'SYOK'], sy=0.13, t0=T03, t1=T08 - 0.1)
 go(1, T04); go(2, T05_crit); go(3, T07_drop)
-hud_label('days', [('4 HARI DIRAWAT', 0.026, M_white)], 0.5, 0.20, T01_rs, T02 - 0.05)
 hud_label('day', [('GIGITAN SIANG HARI', 0.024, M_white)], 0.5, 0.16, T02_day, T03 - 0.05)
 hud_label('fever', [('DEMAM TINGGI', 0.026, M_white)], 0.5, 0.215, T03_fever, T04 - 0.05, plate=M_redplate)
 hud_label('plt', [('TROMBOSIT TURUN', 0.026, M_white)], 0.5, 0.215, T04_down - 0.2, T05 - 0.05, plate=M_redplate)
@@ -211,7 +213,7 @@ hud_label('note', [('Kisah ilustrasi. Biaya berbeda tiap rumah sakit dan tingkat
 hud_finish()
 
 # ================================================================ camera: hard cuts between sets
-P_BILL = frame(90, 4, 4.6, (XB, 0, 1.15), sy=0.50); P_BILL_IN = frame(90, 3, 3.9, (XB, 0, 1.3), sy=0.50)
+P_BILL = frame(90, 4, 4.2, (XB, 0, 1.30), sy=0.50); P_BILL_IN = frame(90, 3, 3.6, (XB, 0, 1.45), sy=0.50)
 P_CHILD = frame(90, 3, 2.0, (XB, 0.45, 0.92), sy=0.45)
 P_BITE = frame(90, 4, 4.0, (XM, -0.2, 0.15), sy=0.455)
 P_BLOOD = frame(90, 3, 4.4, (XD, 0.3, ZB), sy=0.47); P_BLOOD_IN = frame(90, 3, 3.4, (XD, 0.3, ZB), sy=0.47)
@@ -226,10 +228,10 @@ shot(T07, T08, P_CHILD, end=push(P_CHILD, 0.08), cut=True)
 shot(T08, T09, P_BILL, end=push(P_BILL, 0.05), cut=True)
 shot(T09, DUR, P_TANK, end=push(P_TANK, 0.04), cut=True)
 if MODE == 'none':
-    for nm, pose_, p in (('family heads', P_BILL, (XB, 0.7, 1.8)), ('feet', P_BILL, (XB, 0.7, 0.0)), ('bill top', P_BILL, (XB, -0.35, BILL_AT[2] + 1.0)),
-                         ('bill bottom', P_BILL, (XB, -0.35, BILL_AT[2])), ('piggy', P_BILL, (XB + 0.62, -1.0, 0.95)), ('mosquito land', P_BITE, (XM - 0.3, -0.5, 0.72)), ('child head', P_CHILD, AC['brain']),
+    for nm, pose_, p in (('family heads', P_BILL, (XB, 0.7, 1.8)), ('feet', P_BILL, (XB, 0.7, 0.0)), ('bill top', P_BILL, (XB, -0.35, BILL_AT[2] + 1.25)),
+                         ('bill bottom', P_BILL, (XB, -0.35, BILL_AT[2])), ('piggy', P_BILL, (XB + 0.80, -0.75, 0.80)), ('mosquito land', P_BITE, (XM + 0.15, -0.5, 0.72)), ('child head', P_CHILD, AC['brain']),
                          ('child feet', P_CHILD, (XB, 0.45, 0.0)), ('care ring', P_CHILD, (XB, 0.45, 0.75)), ('mosquito air', P_BITE, (XM - 3.0, -0.5, 2.0)), ('skin', P_BITE, (XM, 0, 0)),
-                         ('capillary', P_BITE, (XM, 0, -0.71)), ('wing tip', P_BITE, (XM - 0.3, -0.5, 1.05)), ('blood top', P_BLOOD, (XD, 0, ZB + RB + 0.14)), ('blood floor', P_BLOOD, (XD, 0, ZB - RB - 0.14)),
+                         ('capillary', P_BITE, (XM, 0, -0.71)), ('wing tip', P_BITE, (XM + 0.15, -0.5, 1.05)), ('blood top', P_BLOOD, (XD, 0, ZB + RB + 0.14)), ('blood floor', P_BLOOD, (XD, 0, ZB - RB - 0.14)),
                          ('leak top', P_LEAK, (XL, 0, ZL + RL + 0.1)), ('pool bottom', P_LEAK, (XL, 0, ZL - RL - 1.0)), ('tank top', P_TANK, (XT, 0, 1.38)),
                          ('tank floor', P_TANK, (XT, 0, 0.0))):
         print(f'{nm:14s} on screen (x, y):', project(pose_, p))
