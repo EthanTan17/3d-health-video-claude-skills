@@ -76,7 +76,7 @@ def half_shell(name, r, side, m, sx=1.0, sy=1.0, sz=1.0, parent=None):
     bm.to_mesh(me); bm.free(); return link(bpy.data.objects.new(name, me), m, parent)
 
 M_pig = new_mat('piggy', (0.98, 0.55, 0.66), 0.4, spec=0.5)
-pig = empty('PIG_root', (XB + 0.55, -0.9, 0.98)); pig.scale = (0.8, 0.8, 0.8); halves = []
+pig = empty('PIG_root', (XB + 0.55, -0.9, 0.98)); pig.scale = (0.65, 0.65, 0.65); halves = []
 for side in (-1, 1):
     hg = empty(f'PIG_hinge{side}', (0, 0, -0.34), parent=pig)                  # hinge at the belly: the halves fall apart sideways
     half_shell(f'PIG_half{side}', 0.38, side, M_pig, sx=1.25, sy=0.95, sz=0.9, parent=hg).location = (0, 0, 0.34)
@@ -173,7 +173,7 @@ for k, x in enumerate((XL - 1.6, XL - 0.5, XL + 0.6, XL + 1.7)):
     for i in range(4):
         d = sphere(f'LEAK_drop{k}{i}', (x, 0.15, ZL - RL * 0.6), 0.05, M_plasma, seg=10); t0 = T06_leak + 0.25 + 0.22 * i + 0.05 * k
         show(d, t0, T07); travel(d, [(t0, (x, 0.15, ZL - RL * 0.6)), (t0 + 0.9, (x + 0.15 * (i - 1.5), 0.15, ZL - RL - 0.75))])
-lv = level_box('LVL_leak', ZL - RL - 1.0); water_body('LEAK_pool', [(XL - 4, ZL - RL - 1.0), (XL - 4, ZL - RL - 0.25), (XL + 4, ZL - RL - 0.25), (XL + 4, ZL - RL - 1.0)], 0.0, 0.6, M_plasma, lv)
+lv = level_box('LVL_leak', ZL - RL - 1.0); lv.location.x = XL; water_body('LEAK_pool', [(XL - 4, ZL - RL - 1.0), (XL - 4, ZL - RL - 0.25), (XL + 4, ZL - RL - 0.25), (XL + 4, ZL - RL - 1.0)], 0.0, 0.6, M_plasma, lv)
 level(lv, [(T06_leak + 0.3, ZL - RL - 1.0), (T07, ZL - RL - 0.55)])
 
 # ================================================================ TANK set: bak mandi, larvae, drain, lid
@@ -182,7 +182,7 @@ for nm, x0, x1, y0, y1, z0, z1 in (('TANK_floor', -1.0, 1.0, 0.0, 1.2, 0.0, 0.1)
                                    ('TANK_r', 0.9, 1.0, 0.0, 1.2, 0.1, 1.3), ('TANK_back', -0.9, 0.9, 1.1, 1.2, 0.1, 1.3)):
     box(nm, XT + x0, XT + x1, y0, y1, z0, z1, M_tile)
 M_water = water_material('tank_water', (0.25, 0.60, 0.85), 0.55)
-lt = level_box('LVL_tank', 1.15); water_body('TANK_water', [(XT - 0.9, 0.1), (XT - 0.9, 1.3), (XT + 0.9, 1.3), (XT + 0.9, 0.1)], 0.005, 1.1, M_water, lt)
+lt = level_box('LVL_tank', 1.15); lt.location.x = XT; water_body('TANK_water', [(XT - 0.9, 0.1), (XT - 0.9, 1.3), (XT + 0.9, 1.3), (XT + 0.9, 0.1)], 0.005, 1.1, M_water, lt)
 level(lt, [(T09_drain, 1.15), (T09_drain + 1.0, 0.14)])
 M_larva = new_mat('larva', (0.15, 0.12, 0.10), 0.7)
 lar = particles('TANK_larva', 9, (XT - 0.7, 0.15, 0.5), (XT + 0.7, 0.4, 1.05), 0.03, M_larva, T09 - 0.3, T09_drain + 0.6, stagger=0.2)
@@ -208,8 +208,8 @@ M_cool = new_mat('cool_text', (0.45, 0.80, 1.0), 0.5, emit=1.4)
 hud_label('card', [('WASPADA SAAT DEMAM TURUN', 0.022, M_yellow), ('sakit perut hebat  ·  muntah terus', 0.015, M_white),
                    ('gusi / hidung berdarah  ·  lemas, gelisah', 0.015, M_white), ('SEGERA KE IGD', 0.026, M_white),
                    ('3M PLUS: KURAS · TUTUP · DAUR ULANG', 0.016, M_cool)], 0.5, 0.36, T09_end + 0.3)
-hud_label('note', [('Kisah ilustrasi. Biaya berbeda tiap rumah sakit dan tingkat keparahan.', 0.0105, M_white),
-                   ('Edukasi umum, bukan pengganti dokter.  Sumber: WHO, Kemenkes RI', 0.0105, M_white)], 0.5, 0.52, T09_end + 0.5)
+hud_label('note', [('Kisah ilustrasi. Biaya berbeda tiap rumah sakit dan tingkat keparahan.', 0.012, M_white),
+                   ('Edukasi umum, bukan pengganti dokter.  Sumber: WHO, Kemenkes RI', 0.012, M_white)], 0.5, 0.52, T09_end + 0.5)
 hud_finish()
 
 # ================================================================ camera: hard cuts between sets
