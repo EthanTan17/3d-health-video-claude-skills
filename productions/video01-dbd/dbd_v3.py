@@ -255,7 +255,6 @@ dips([T02, T03, T05, T06, T07, T08, T09]); vignette(0.45); letterbox(0.18)
 for p_ in (dad, mom, kid, kid_h, kid_p, kid_w, mom_w, kid_i, dad_i, mom_i, dad_b, mom_b, kid_b): outline_figure(p_, 0.010 if p_['h'] > 1 else 0.006)
 outline([o for o in bpy.data.objects if o.name.split('_')[0] in ('BILL', 'PIG', 'HOME', 'BATH', 'ICU', 'CASH', 'WAKE') and o.type in ('MESH', 'CURVE') and 'water' not in o.name and 'plank' not in o.name and 'tile' not in o.name and 'mullion' not in o.name], 0.012)
 for p_, a, b in ((mom, 0.0, T02), (kid, 0.0, T02), (mom, T08, T09), (kid, T08, T09), (mom_i, T07, T08), (dad_i, T07, T08), (mom_b, T09, DUR), (kid_b, T09, DUR)): bob(p_, a, b)
-flat_look(ambient=1.0, lens=80)
 blackout(T09_end + 0.15, T09_end + 0.6, alpha=0.9)
 M_cardw = flat_mat('card_w', (1, 1, 1), emit=1.0); M_cardr = flat_mat('card_r', RED, emit=1.4)
 hud_label('card', [('WASPADA SAAT DEMAM TURUN', 0.020, M_cardr), ('sakit perut hebat - muntah terus', 0.0135, M_cardw),
@@ -263,6 +262,7 @@ hud_label('card', [('WASPADA SAAT DEMAM TURUN', 0.020, M_cardr), ('sakit perut h
                    ('3M PLUS: KURAS - TUTUP - DAUR ULANG', 0.0145, M_cardw)], 0.5, 0.42, T09_end + 0.4, plate=new_mat('card_plate', (0.0, 0.0, 0.0), 1.0, alpha=0.0))
 hud_label('note', [('Kisah ilustrasi. Biaya berbeda tiap rumah sakit', 0.0115, M_cardw), ('dan tingkat keparahan. Edukasi umum, bukan', 0.0115, M_cardw),
                    ('pengganti dokter. Sumber: WHO, Kemenkes RI', 0.0115, M_cardw)], 0.5, 0.58, T09_end + 0.6, plate=new_mat('note_plate', (0.0, 0.0, 0.0), 1.0, alpha=0.0))
+flat_look(ambient=1.0, lens=80)                                    # after every screen-fixed object exists
 hud_finish()
 
 # ================================================================ camera: front, slight drift, cuts hidden by the dips
