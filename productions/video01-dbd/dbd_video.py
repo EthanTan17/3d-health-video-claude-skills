@@ -76,7 +76,7 @@ def half_shell(name, r, side, m, sx=1.0, sy=1.0, sz=1.0, parent=None):
     bm.to_mesh(me); bm.free(); return link(bpy.data.objects.new(name, me), m, parent)
 
 M_pig = new_mat('piggy', (0.98, 0.55, 0.66), 0.4, spec=0.5)
-pig = empty('PIG_root', (XB + 0.80, -0.75, 0.80)); pig.scale = (0.8, 0.8, 0.8); halves = []
+pig = empty('PIG_root', (XB + 0.55, -0.9, 0.98)); pig.scale = (0.8, 0.8, 0.8); halves = []
 for side in (-1, 1):
     hg = empty(f'PIG_hinge{side}', (0, 0, -0.34), parent=pig)                  # hinge at the belly: the halves fall apart sideways
     half_shell(f'PIG_half{side}', 0.38, side, M_pig, sx=1.25, sy=0.95, sz=0.9, parent=hg).location = (0, 0, 0.34)
@@ -229,7 +229,7 @@ shot(T08, T09, P_BILL, end=push(P_BILL, 0.05), cut=True)
 shot(T09, DUR, P_TANK, end=push(P_TANK, 0.04), cut=True)
 if MODE == 'none':
     for nm, pose_, p in (('family heads', P_BILL, (XB, 0.7, 1.8)), ('feet', P_BILL, (XB, 0.7, 0.0)), ('bill top', P_BILL, (XB, -0.35, BILL_AT[2] + 1.25)),
-                         ('bill bottom', P_BILL, (XB, -0.35, BILL_AT[2])), ('piggy', P_BILL, (XB + 0.80, -0.75, 0.80)), ('mosquito land', P_BITE, (XM + 0.15, -0.5, 0.72)), ('child head', P_CHILD, AC['brain']),
+                         ('bill bottom', P_BILL, (XB, -0.35, BILL_AT[2])), ('piggy', P_BILL, (XB + 0.55, -0.9, 0.98)), ('mosquito land', P_BITE, (XM + 0.15, -0.5, 0.72)), ('child head', P_CHILD, AC['brain']),
                          ('child feet', P_CHILD, (XB, 0.45, 0.0)), ('care ring', P_CHILD, (XB, 0.45, 0.75)), ('mosquito air', P_BITE, (XM - 3.0, -0.5, 2.0)), ('skin', P_BITE, (XM, 0, 0)),
                          ('capillary', P_BITE, (XM, 0, -0.71)), ('wing tip', P_BITE, (XM + 0.15, -0.5, 1.05)), ('blood top', P_BLOOD, (XD, 0, ZB + RB + 0.14)), ('blood floor', P_BLOOD, (XD, 0, ZB - RB - 0.14)),
                          ('leak top', P_LEAK, (XL, 0, ZL + RL + 0.1)), ('pool bottom', P_LEAK, (XL, 0, ZL - RL - 1.0)), ('tank top', P_TANK, (XT, 0, 1.38)),
