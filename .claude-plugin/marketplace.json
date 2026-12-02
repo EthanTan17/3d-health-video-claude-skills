@@ -1,0 +1,13 @@
+{
+  "name": "3d-health-video",
+  "owner": {
+    "name": "David Alfa Sunarna"
+  },
+  "plugins": [
+    {
+      "name": "3d-health-video",
+      "source": "./",
+      "description": "3D disease cause-and-effect shorts: Blender code, AI narration, word-by-word captions."
+    }
+  ]
+}

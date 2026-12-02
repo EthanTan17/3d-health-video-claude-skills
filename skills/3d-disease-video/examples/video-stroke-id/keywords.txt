@@ -1,0 +1,17 @@
+# key words shown in yellow (cards style): sentence id, word, which occurrence (default 1)
+S01 mati
+S02 tekanan
+S03 menghantam
+S04 kolesterol
+S05 plak
+S06 menyempit
+S07 retak
+S08 bekuan
+S09 oksigen
+S10 mati
+S11 pelo
+S12 kematian
+S13 satu
+S14 segera
+S15 cek
+S16 dicegah
