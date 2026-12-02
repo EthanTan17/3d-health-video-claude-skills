@@ -1,0 +1,9 @@
+S01|Dua puluh delapan juta rupiah. / Itu tagihan / empat hari kami / di rumah sakit.
+S02|Semuanya gara-gara / satu gigitan nyamuk / di siang hari.
+S03|Virus dengue masuk ke darah, / demam tinggi / berhari-hari.
+S04|Trombosit / terus turun.
+S05|Lalu demamnya reda, / kami kira sudah sembuh. / Ternyata itu / fase kritis.
+S06|Pembuluh darah bocor, / cairan darah / merembes keluar.
+S07|Tekanan darah anjlok, / syok yang bisa / merenggut nyawa, / sampai harus masuk / ruang intensif.
+S08|Nyawa selamat, / tapi tabungan habis.
+S09|Andai dari awal / kami menguras / dan menutup tempat air, / dan langsung periksa / saat ada tanda bahaya.
