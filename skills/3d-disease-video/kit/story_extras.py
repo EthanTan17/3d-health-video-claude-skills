@@ -12,8 +12,8 @@ Side view: figures stand in the XZ plane at y = 0 and face +X (face=+1) or -X (f
 positive = forward (toward the way the figure faces): arms swing forward / up, legs swing forward, torso leans forward,
 knees bend back, elbows bend forward. Hip height is half the figure height.
 """
-M_stick = new_mat('stick_near', (0.93, 0.93, 0.92), 0.6, emit=0.95)
-M_stick_far = new_mat('stick_far', (0.66, 0.66, 0.68), 0.7, emit=0.45)
+M_stick = new_mat('stick_near', (0.95, 0.95, 0.94), 0.6, emit=1.6)
+M_stick_far = new_mat('stick_far', (0.70, 0.70, 0.72), 0.7, emit=0.9)
 M_shadow = new_mat('stick_shadow', (0.0, 0.0, 0.0), 1.0, alpha=0.45)
 
 POSES = {

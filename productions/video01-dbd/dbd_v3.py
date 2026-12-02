@@ -93,8 +93,8 @@ for hg, sgn in zip(halves, (-1, 1)):
 story_floor('home_floor', XH - 9, XH + 9, (0.20, 0.12, 0.07), y0=-18.0)
 backdrop('home_wall', XH - 9, XH + 9, 4.5, (0.30, 0.19, 0.12))
 for k in range(16): box(f'HOME_plank{k}', XH - 9, XH + 9, 1.59, 1.6, 0.25 * k, 0.25 * k + 0.012, flat_mat('plank_line', (0.22, 0.13, 0.08)))
-box('HOME_window', XH - 1.65, XH - 0.75, 1.55, 1.58, 1.35, 2.25, flat_mat('home_win', (0.95, 0.62, 0.40), emit=0.35))
-sphere('HOME_sun', (XH - 1.2, 1.57, 1.8), 0.16, flat_mat('red_sun', RED, emit=1.6), sy=0.05, seg=24); halo('home_sun', (XH - 1.2, 1.5, 1.8), 0.7, (1.0, 0.25, 0.15), 1.0)
+box('HOME_window', XH - 0.8, XH + 0.2, 1.55, 1.58, 1.55, 2.5, flat_mat('home_win', (0.95, 0.62, 0.40), emit=0.35))
+sphere('HOME_sun', (XH - 0.3, 1.57, 2.05), 0.17, flat_mat('red_sun', RED, emit=1.6), sy=0.05, seg=24); halo('home_sun', (XH - 0.3, 1.5, 2.05), 0.8, (1.0, 0.25, 0.15), 1.0)
 M_tubtile = flat_mat('tub_tile', (0.55, 0.62, 0.66))
 for nm, x0, x1, z0, z1 in (('l', -0.55, -0.48, 0.0, 0.72), ('r', 0.48, 0.55, 0.0, 0.72), ('f', -0.48, 0.48, 0.0, 0.06)):
     box('HOME_tub_' + nm, XH + 1.0 + x0, XH + 1.0 + x1, -0.25, 0.45, z0, z1, M_tubtile)
@@ -252,7 +252,7 @@ pose(kid_b, T09_check, 'stand', dur=0); pose(kid_b, T09_check + 0.4, 'reach', du
 
 # ================================================================ transitions, closing card
 dips([T02, T03, T05, T06, T07, T08, T09]); vignette(0.45); letterbox(0.18)
-for p_ in (dad, mom, kid, kid_h, kid_p, kid_w, mom_w, kid_i, dad_i, mom_i, dad_b, mom_b, kid_b): outline_figure(p_, 0.010 if p_['h'] > 1 else 0.006)
+for p_ in (dad, mom, kid, kid_h, kid_p, kid_w, mom_w, kid_i, dad_i, mom_i, dad_b, mom_b, kid_b): outline_figure(p_, 0.020 if p_['h'] > 1 else 0.012)
 outline([o for o in bpy.data.objects if o.name.split('_')[0] in ('BILL', 'PIG', 'HOME', 'BATH', 'ICU', 'CASH', 'WAKE') and o.type in ('MESH', 'CURVE') and 'water' not in o.name and 'plank' not in o.name and 'tile' not in o.name and 'mullion' not in o.name], 0.012)
 for p_, a, b in ((mom, 0.0, T02), (kid, 0.0, T02), (mom, T08, T09), (kid, T08, T09), (mom_i, T07, T08), (dad_i, T07, T08), (mom_b, T09, DUR), (kid_b, T09, DUR)): bob(p_, a, b)
 blackout(T09_end + 0.15, T09_end + 0.6, alpha=0.9)
@@ -269,14 +269,14 @@ hud_finish()
 def P(x, Hv=6.0, horizon=0.66):
     """Side view through an 80 mm lens: Hv = visible height in metres, the floor line at `horizon` (fraction from the top)."""
     zc = (horizon - 0.5) * Hv; dist = Hv * 80 / 36; return ((x, -dist, zc), (x, 0.0, zc))
-shot(0.0, T02, P(XC + 0.55, 4.6), end=P(XC + 0.55, 4.2), cut=True)
-shot(T02, T03, P(XH + 0.45, 4.6), end=P(XH + 0.35, 4.2), cut=True)
+shot(0.0, T02, P(XC + 0.55, 5.6), end=P(XC + 0.55, 5.2), cut=True)
+shot(T02, T03, P(XH + 0.45, 5.4), end=P(XH + 0.35, 5.0), cut=True)
 shot(T03, T05, P(XP, 5.6, 0.60), end=P(XP, 5.4, 0.60), cut=True)
-shot(T05, T06, P(XW - 0.25, 4.4), end=P(XW - 0.3, 4.0), cut=True)
+shot(T05, T06, P(XW - 0.25, 5.4), end=P(XW - 0.3, 5.0), cut=True)
 shot(T06, T07, P(XP, 5.6, 0.60), end=P(XP, 5.4, 0.60), cut=True)
-shot(T07, T08, P(XI - 0.55, 6.6), end=P(XI - 0.5, 6.2), cut=True)
-shot(T08, T09, P(XC - 0.6, 4.4), end=P(XC - 0.6, 4.1), cut=True)
-shot(T09, DUR, P(XB + 0.45, 6.4), end=P(XB + 0.45, 6.1), cut=True)
+shot(T07, T08, P(XI - 0.55, 7.0), end=P(XI - 0.5, 6.6), cut=True)
+shot(T08, T09, P(XC - 0.6, 5.4), end=P(XC - 0.6, 5.0), cut=True)
+shot(T09, DUR, P(XB + 0.45, 6.8), end=P(XB + 0.45, 6.5), cut=True)
 if MODE == 'none':
     for nm, pose_, p in (('cash dad head', P(XC + 0.55, 4.6), (XC - 0.15, 0, 1.72)), ('cash floor', P(XC + 0.55, 4.6), (XC, 0, 0)), ('cash L', P(XC + 0.55, 4.6), (XC - 0.6, 0, 1)),
                          ('panel top', P(XP, 5.6, 0.60), (XP, 0, 1.98)), ('panel bottom', P(XP, 5.6, 0.60), (XP, 0, 0.05)), ('icu mom', P(XI - 0.55, 6.6), (XI - 1.95, 0, 1.6)),
