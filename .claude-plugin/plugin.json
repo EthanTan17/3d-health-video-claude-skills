@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "description": "Short vertical 3D videos (Blender code, AI narration, word-by-word captions) that explain the cause and effect of a disease: how it starts, how it worsens, how it can kill, and how to prevent it. Includes a catalog of common and dangerous diseases, medical fact-check and safety rules, and Blender anatomy helpers.",
   "author": {
-    "name": "David Alfa Sunarna"
+    "name": "EthanTan17"
   },
-  "homepage": "https://github.com/davidalfasunarna/3d-health-video-claude-skills",
-  "repository": "https://github.com/davidalfasunarna/3d-health-video-claude-skills",
+  "homepage": "https://github.com/EthanTan17/3d-health-video-claude-skills",
+  "repository": "https://github.com/EthanTan17/3d-health-video-claude-skills",
   "license": "GPL-3.0-or-later",
   "keywords": ["video", "blender", "3d", "health", "disease", "medical", "shorts", "reels", "tiktok", "indonesia"]
 }

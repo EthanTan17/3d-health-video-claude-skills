@@ -40,7 +40,7 @@ Pick one:
 
 - **Claude app, plugin file:** open the `3d-health-video.plugin` file in a Claude chat and accept the plugin.
 - **Claude app, skill only:** download `dist/3d-disease-video.zip`, then **Customize > Skills > + > Create skill > Upload a skill**, and turn it on.
-- **Claude Code:** `/plugin marketplace add davidalfasunarna/3d-health-video-claude-skills`, then `/plugin install 3d-health-video@3d-health-video`.
+- **Claude Code:** `/plugin marketplace add EthanTan17/3d-health-video-claude-skills`, then `/plugin install 3d-health-video@3d-health-video`.
 
 On first use the skill clones the engineering kit and installs Blender as a Python module in the workspace (about 1 GB, a few minutes).
 
