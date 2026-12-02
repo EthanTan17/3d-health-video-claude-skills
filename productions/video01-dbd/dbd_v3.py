@@ -94,7 +94,7 @@ story_floor('home_floor', XH - 9, XH + 9, (0.20, 0.12, 0.07), y0=-18.0)
 backdrop('home_wall', XH - 9, XH + 9, 4.5, (0.30, 0.19, 0.12))
 for k in range(16): box(f'HOME_plank{k}', XH - 9, XH + 9, 1.59, 1.6, 0.25 * k, 0.25 * k + 0.012, flat_mat('plank_line', (0.22, 0.13, 0.08)))
 box('HOME_window', XH - 0.8, XH + 0.2, 1.55, 1.58, 1.55, 2.5, flat_mat('home_win', (0.95, 0.62, 0.40), emit=0.35))
-sphere('HOME_sun', (XH - 0.3, 1.57, 2.05), 0.17, flat_mat('red_sun', RED, emit=1.6), sy=0.05, seg=24); halo('home_sun', (XH - 0.3, 1.5, 2.05), 0.8, (1.0, 0.25, 0.15), 1.0)
+sphere('HOME_sun', (XH - 0.3, 1.53, 2.05), 0.17, flat_mat('red_sun', RED, emit=1.6), sy=0.05, seg=24); halo('home_sun', (XH - 0.3, 1.5, 2.05), 0.8, (1.0, 0.25, 0.15), 1.0)
 M_tubtile = flat_mat('tub_tile', (0.55, 0.62, 0.66))
 for nm, x0, x1, z0, z1 in (('l', -0.55, -0.48, 0.0, 0.72), ('r', 0.48, 0.55, 0.0, 0.72), ('f', -0.48, 0.48, 0.0, 0.06)):
     box('HOME_tub_' + nm, XH + 1.0 + x0, XH + 1.0 + x1, -0.25, 0.45, z0, z1, M_tubtile)
