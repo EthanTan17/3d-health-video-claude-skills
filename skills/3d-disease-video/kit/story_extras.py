@@ -186,7 +186,7 @@ def letterbox(top=0.18):
     """Black band across the top of the screen (the captions sit in it)."""
     m = new_mat('letterbox', (0, 0, 0), 1.0); d = 1.0
     b = box('HUD_letterbox', -ASPECT * d, ASPECT * d, 0.5 * d - top * d, 0.6 * d, -0.001, 0.0, m, parent=cam, origin='center')
-    b.location = (0, 0, -d + 0.002); return b
+    b.location.z = -d + 0.002; return b                    # keep the box's own x/y centre
 
 def lit_windows(name, x0, x1, z0, z1, y, rows, cols, color=(1.0, 0.82, 0.45), frac=0.35, seed=3, size=0.06):
     """Grid of small glowing windows (city at night, a building across the street)."""
