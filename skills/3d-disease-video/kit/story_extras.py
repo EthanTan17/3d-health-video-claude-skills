@@ -160,6 +160,9 @@ def flat_look(ambient=1.0, sky=(0.0, 0.0, 0.0), lens=80):
     vis = N.new('ShaderNodeBackground'); vis.inputs['Color'].default_value = (*sky, 1); mx = N.new('ShaderNodeMixShader')
     L.new(lp.outputs['Is Diffuse Ray'], mx.inputs[0]); L.new(vis.outputs[0], mx.inputs[1]); L.new(amb.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs[0])
     cam_d.lens = lens
+    k = 36.0 / lens                                                          # screen-fixed objects were placed for a 36 mm lens:
+    rig = empty('HUD_lensrig', (0, 0, 0), parent=cam); rig.scale = (k, k, 1.0)  # shrink them in x and y so they keep their screen size
+    for o in [o for o in bpy.data.objects if o.parent == cam and o != rig]: o.parent = rig
 
 M_outline = None
 def outline(objs, width=0.012, color=(0.02, 0.02, 0.03)):
@@ -170,7 +173,7 @@ def outline(objs, width=0.012, color=(0.02, 0.02, 0.03)):
         for n in list(nt.nodes): nt.nodes.remove(n)
         o_ = nt.nodes.new('ShaderNodeOutputMaterial'); ge = nt.nodes.new('ShaderNodeNewGeometry'); tr = nt.nodes.new('ShaderNodeBsdfTransparent')
         em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*color, 1); mx = nt.nodes.new('ShaderNodeMixShader')
-        nt.links.new(ge.outputs['Backfacing'], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], o_.inputs[0])
+        nt.links.new(ge.outputs['Backfacing'], mx.inputs[0]); nt.links.new(em.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], o_.inputs[0])   # hull faces turned to the camera: black; the rest: see-through
     for o in objs:
         if o.type not in ('MESH', 'CURVE', 'FONT') or o.data is None: continue
         if any(md.type == 'SOLIDIFY' and md.name == 'outline' for md in o.modifiers): continue
